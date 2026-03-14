@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A1 Dental Clinic & Facial Aesthetics Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --deep: #0a0f1e;
+    --navy: #0d1b3e;
+    --teal: #0a7c8c;
+    --teal-light: #16b5cc;
+    --white: #f7f4ee;
+    --cream: #ede8de;
+    --text: #d6cfc2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.18s ease;
+    mix-blend-mode: difference;
+  }
+
+  /* Noise Texture Overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #0d2a4a 0%, #0a0f1e 70%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orb-float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(10,124,140,0.35), transparent 70%); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(201,168,76,0.2), transparent 70%); bottom: -80px; left: -80px; animation-delay: -3s; }
+  .orb3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(22,181,204,0.15), transparent 70%); top: 40%; left: 10%; animation-delay: -5s; }
+
+  @keyframes orb-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-shift 20s linear infinite;
+  }
+  @keyframes grid-shift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+    padding: 0 20px;
+  }
+
+  .reg-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(10px);
+    background: rgba(201,168,76,0.06);
+    animation: fade-up 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fade-up 0.8s 0.2s ease both;
+  }
+  .hero-title span.gold { color: var(--gold); }
+  .hero-title span.teal { color: var(--teal-light); }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: var(--text);
+    margin-top: 16px;
+    letter-spacing: 0.1em;
+    animation: fade-up 0.8s 0.4s ease both;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 32px auto;
+    animation: fade-up 0.8s 0.5s ease both;
+  }
+
+  .hero-phones {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fade-up 0.8s 0.6s ease both;
+  }
+
+  .phone-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+  }
+  .phone-pill:hover {
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.2);
+  }
+  .phone-pill svg { color: var(--gold); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.3);
+    animation: fade-up 1s 1s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 20px; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+
+  /* ── DOCTORS ── */
+  #doctors {
+    background: linear-gradient(180deg, var(--deep) 0%, #0a1628 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #doctors::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .doctors-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .doctors-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 700px) {
+    .doctors-grid { grid-template-columns: 1fr; }
+  }
+
+  .doctor-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 24px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    backdrop-filter: blur(10px);
+  }
+
+  .doctor-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,124,140,0.1), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .doctor-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.2);
+  }
+  .doctor-card:hover::before { opacity: 1; }
+
+  .card-accent {
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15), transparent 70%);
+  }
+
+  .doctor-avatar {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(201,168,76,0.25);
+  }
+
+  .doctor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .doctor-title {
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .qual-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .qual-list li {
+    font-size: 0.82rem;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+
+  .qual-list li::before {
+    content: '◆';
+    color: var(--teal-light);
+    font-size: 0.55rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: #080d1a;
+    position: relative;
+  }
+
+  .services-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 70px;
+  }
+
+  @media (max-width: 700px) {
+    .services-header { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  .services-intro {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  .service-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-item:hover {
+    background: rgba(10,124,140,0.1);
+    border-color: rgba(22,181,204,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+    filter: grayscale(0.3);
+  }
+
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .service-desc {
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── LOCATION ── */
+  #location {
+    background: linear-gradient(180deg, #080d1a 0%, var(--deep) 100%);
+    position: relative;
+  }
+
+  .location-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .location-container { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .location-visual {
+    position: relative;
+  }
+
+  .location-map-frame {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(10,124,140,0.15), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .map-pin-anim {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .map-pin {
+    width: 50px; height: 50px;
+    background: var(--gold);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 30px rgba(201,168,76,0.5);
+    animation: pin-bounce 2s ease-in-out infinite;
+  }
+  .map-pin::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    background: var(--deep);
+    border-radius: 50%;
+  }
+  .map-shadow {
+    width: 30px; height: 8px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    margin-top: 8px;
+    animation: shadow-pulse 2s ease-in-out infinite;
+  }
+  @keyframes pin-bounce {
+    0%, 100% { transform: rotate(-45deg) translateY(0); }
+    50% { transform: rotate(-45deg) translateY(-12px); }
+  }
+  @keyframes shadow-pulse {
+    0%, 100% { transform: scaleX(1); opacity: 0.3; }
+    50% { transform: scaleX(0.7); opacity: 0.1; }
+  }
+
+  /* Pulse rings */
+  .pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.4);
+    animation: pulse-expand 3s ease-out infinite;
+  }
+  .pulse-ring:nth-child(1) { width: 80px; height: 80px; animation-delay: 0s; }
+  .pulse-ring:nth-child(2) { width: 140px; height: 140px; animation-delay: 0.8s; }
+  .pulse-ring:nth-child(3) { width: 200px; height: 200px; animation-delay: 1.6s; }
+
+  @keyframes pulse-expand {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  .location-address {
+    margin-top: 30px;
+  }
+
+  .address-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .address-icon {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .address-text strong {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .address-text span {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050810;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 50px 20px 30px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 30px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(8,13,26,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 14px 40px;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    animation: fade-up 0.8s ease both;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    animation: fade-up 0.8s 0.1s ease both;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    cursor: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s;
+    animation: fade-up 0.8s 0.2s ease both;
+  }
+  .nav-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(201,168,76,0.35);
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    nav.scrolled { padding: 12px 20px; }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: linear-gradient(90deg, rgba(10,124,140,0.15), rgba(201,168,76,0.1), rgba(10,124,140,0.15));
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 30px 20px;
+  }
+
+  .stats-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── Reveal Animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+  .reveal-delay-6 { transition-delay: 0.6s; }
+
+  /* Floating particles */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particle-float linear infinite;
+  }
+  @keyframes particle-float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) translateX(var(--drift)); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">A1 Dental</div>
+  <ul class="nav-links">
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#location">Visit Us</a></li>
+  </ul>
+  <button class="nav-cta">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="reg-badge">✦ Reg. No. 8989/A · Est. Excellence</div>
+    <h1 class="hero-title">
+      <span class="gold">A1</span> Dental<br>
+      <span class="teal">Clinic</span>
+    </h1>
+    <p class="hero-sub">& Facial Aesthetics Centre, Bhagalpur</p>
+    <div class="hero-divider"></div>
+    <div class="hero-phones">
+      <div class="phone-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.86-.87a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        9939902482
+      </div>
+      <div class="phone-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.86-.87a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        7004919491
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-num" data-target="15">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stat-num" data-target="5000">0</div>
+      <div class="stat-label">Happy Patients</div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="stat-num" data-target="2">0</div>
+      <div class="stat-label">Expert Doctors</div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="stat-num" data-target="10">0</div>
+      <div class="stat-label">Specialties</div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="doctors-container">
+    <div class="doctors-header reveal">
+      <div class="section-label">Meet Our Specialists</div>
+      <h2 class="section-title">Expert Care,<br><em>Trusted Hands</em></h2>
+    </div>
+
+    <div class="doctors-grid">
+      <!-- Dr. Ashraf -->
+      <div class="doctor-card reveal reveal-delay-1">
+        <div class="card-accent"></div>
+        <div class="doctor-avatar">AH</div>
+        <div class="doctor-name">Dr. Md. Ashraf Hasan</div>
+        <div class="doctor-title">Oral & Dental Surgeon</div>
+        <ul class="qual-list">
+          <li>BDS – Lalit Narayan Mithila University (LNMU)</li>
+          <li>MIDA – New Delhi</li>
+          <li>FAGE – Manipal</li>
+          <li>CPR Certified – American Heart Association</li>
+          <li>Ex-Resident, R.B. Hospital, Darbhanga</li>
+          <li>Specialist: Mouth, Teeth & Jaw Diseases (मुँह, दंत एवं जबड़ा रोग विशेषज्ञ)</li>
+        </ul>
+      </div>
+
+      <!-- Dr. Gulnaz -->
+      <div class="doctor-card reveal reveal-delay-2">
+        <div class="card-accent"></div>
+        <div class="doctor-avatar">GH</div>
+        <div class="doctor-name">Dr. Gulnaz Hasan</div>
+        <div class="doctor-title">Cosmetology Medicine</div>
+        <ul class="qual-list">
+          <li>BHMS – B.R.A.B.U.</li>
+          <li>Specialist in Cosmetology Medicine</li>
+          <li>Physician & Women's Health Specialist</li>
+          <li>फिजिशियन एवं स्त्री शिशु रोग विशेषज्ञ</li>
+          <li>Advanced Facial Aesthetics Treatments</li>
+          <li>Skin Rejuvenation & Cosmetic Procedures</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-container">
+    <div class="services-header">
+      <div class="reveal">
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Comprehensive<br><em>Treatments</em></h2>
+      </div>
+      <div class="services-intro reveal reveal-delay-1">
+        From routine dental care to advanced oral surgeries and cutting-edge facial aesthetics — we bring world-class expertise to Bhagalpur, Bihar.
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item reveal reveal-delay-1">
+        <span class="service-icon">🦷</span>
+        <div class="service-name">Dental Surgery</div>
+        <div class="service-desc">Advanced oral and dental surgical procedures with precision and care.</div>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <span class="service-icon">✨</span>
+        <div class="service-name">Facial Aesthetics</div>
+        <div class="service-desc">Modern cosmetic treatments for skin rejuvenation and facial enhancement.</div>
+      </div>
+      <div class="service-item reveal reveal-delay-3">
+        <span class="service-icon">🩺</span>
+        <div class="service-name">Jaw & Gum Care</div>
+        <div class="service-desc">Specialized treatment for jaw disorders, gum disease, and oral health.</div>
+      </div>
+      <div class="service-item reveal reveal-delay-4">
+        <span class="service-icon">💫</span>
+        <div class="service-name">Teeth Whitening</div>
+        <div class="service-desc">Professional whitening and cosmetic dental procedures for a radiant smile.</div>
+      </div>
+      <div class="service-item reveal reveal-delay-5">
+        <span class="service-icon">👶</span>
+        <div class="service-name">Women & Child Health</div>
+        <div class="service-desc">Dedicated women and pediatric health services by Dr. Gulnaz Hasan.</div>
+      </div>
+      <div class="service-item reveal reveal-delay-6">
+        <span class="service-icon">💊</span>
+        <div class="service-name">Cosmetology Medicine</div>
+        <div class="service-desc">Evidence-based cosmetic medicine for skin, hair, and aesthetic concerns.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-container">
+    <div class="location-visual reveal">
+      <div class="location-map-frame">
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="pulse-ring"></div>
+        <div class="map-pin-anim">
+          <div class="map-pin"></div>
+          <div class="map-shadow"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="section-label">Find Us</div>
+      <h2 class="section-title" style="margin-bottom: 36px;">Visit <em>Our Clinic</em></h2>
+
+      <div class="location-address">
+        <div class="address-line">
+          <div class="address-icon">📍</div>
+          <div class="address-text">
+            <strong>Address</strong>
+            <span>Opposite India 1 ATM, Asarganj More, Shahkund, Bhagalpur, Bihar</span>
+          </div>
+        </div>
+        <div class="address-line">
+          <div class="address-icon">📞</div>
+          <div class="address-text">
+            <strong>Phone</strong>
+            <span>9939902482 &nbsp;·&nbsp; 7004919491</span>
+          </div>
+        </div>
+        <div class="address-line">
+          <div class="address-icon">🏥</div>
+          <div class="address-text">
+            <strong>Registration</strong>
+            <span>Reg. No. 8989/A</span>
+          </div>
+        </div>
+        <div class="address-line">
+          <div class="address-icon">🕐</div>
+          <div class="address-text">
+            <strong>Hours</strong>
+            <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">A1 Dental Clinic</div>
+  <div class="footer-tagline">& Facial Aesthetics Centre — Bhagalpur</div>
+  <div class="footer-links">
+    <a href="#hero">Home</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#services">Services</a>
+    <a href="#location">Location</a>
+  </div>
+  <div class="footer-copy">© 2026 A1 Dental Clinic & Facial Aesthetics Centre. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2)'; ring.style.transform = 'scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCount(el, target) {
+    const duration = 1800;
+    const start = performance.now();
+    const isLarge = target > 100;
+    const update = now => {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(ease * target);
+      el.textContent = isLarge ? val.toLocaleString() + '+' : val + '+';
+      if (t < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const num = e.target.querySelector('.stat-num[data-target]');
+        if (num && !num.dataset.counted) {
+          num.dataset.counted = '1';
+          animateCount(num, parseInt(num.dataset.target));
+        }
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stats-inner > div').forEach(el => statObserver.observe(el));
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const x = Math.random() * 100;
+    const duration = 8 + Math.random() * 12;
+    const delay = Math.random() * 10;
+    const drift = (Math.random() - 0.5) * 200;
+    p.style.cssText = `left:${x}%;--drift:${drift}px;animation-duration:${duration}s;animation-delay:${delay}s;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px;`;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
